@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Alvin Manoj — Cybersecurity Portfolio
 
-## Getting Started
+A futuristic, dark-mode cybersecurity portfolio built with **Next.js 15**, **Tailwind CSS**, **Framer Motion**, and **Supabase**.
 
-First, run the development server:
+## 🚀 Deploy on Vercel
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
+
+### 1. Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/alvinmanoj75-sys/Alvin_PortFolio-.git
+cd Alvin_PortFolio-
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Set Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.local.example` to `.env.local` and fill in your Supabase credentials:
+```bash
+cp .env.local.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon/public key |
 
-## Learn More
+> ⚠️ **Never commit `.env.local`** — it is in `.gitignore`.
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Vercel Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When deploying to Vercel, add these in **Project Settings → Environment Variables**:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_SUPABASE_URL` = `https://kaarogczpsmctgtqotxf.supabase.co`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` = your anon key
 
-## Deploy on Vercel
+### 4. Run locally
+```bash
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🗄️ Supabase Setup
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The `submissions` table schema:
+```sql
+create table submissions (
+  id bigserial primary key,
+  created_at timestamptz default now(),
+  name text,
+  email text,
+  subject text,
+  message text,
+  file_url text
+);
+
+-- Allow public inserts (for the contact form)
+alter table submissions enable row level security;
+create policy "Allow public insert" on submissions for insert with check (true);
+create policy "Allow public select" on submissions for select using (true);
+create policy "Allow public delete" on submissions for delete using (true);
+```
+
+The `submission-attachments` storage bucket should be set to **public**.
+
+## 🔐 Admin Panel
+
+- URL: `/admin`
+- Username: `admin` / Password: `admin`
+- Login state stored in `localStorage`
+
+## 🛠️ Tech Stack
+
+- **Next.js 15** (App Router)
+- **Tailwind CSS v4**
+- **Framer Motion** — animations
+- **Supabase** — database + storage
+- **Lucide React** — icons
+- **Orbitron + JetBrains Mono** — fonts
